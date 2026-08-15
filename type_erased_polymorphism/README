@@ -1,0 +1,28 @@
+Useful when you have multiple unrelated types, but you want to expose
+a uniform interface over them to the external world. Also, you cannot
+modify these types to relate (inherit from) a common interface.
+
+In such cases, you create an:
+ - A C++ interface that has methods that are common between these
+   unrelated types and that you want the world to see. This becomes
+   the Concept
+ - Then you create a templatized Model class that derives from the
+   Concept interface and implements all its methods. It accepts
+   an argument of the template-type in its constructor and also
+   saves a reference to it internally.
+   Basically, a Model object would be created for every unrelated
+   type object i.e. Model<Unrelated-Type1>, Model<Unrelated-Type2>
+   and so on. User can then call the required methods using these
+   model objects i.e.
+   Concept* ob = new Model<Unrelated-Type1>(new Unrelated-Type1());
+   ob->method1();
+   This works, but the end-user gets exposed to the Model<T> class
+   which is undesirable
+-  Here, comes the Wrapper into play. So, we also create a Wrapper
+   that hides the Model<T> class. Wrapper only has a templatized
+   constructor (but it itself is not templatized)
+   template<typename T>
+   Wrapper(T* ob) {
+      m_ob = new Model<T>(ob); // m_ob is of type Concept*
+   }
+   So, now the user is exposed only to the Wrapper class
