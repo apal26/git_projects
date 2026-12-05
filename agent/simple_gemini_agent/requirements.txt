@@ -44,7 +44,7 @@ multidict==6.7.0
 multitasking==0.0.12
 mypy_extensions==1.1.0
 numpy==2.3.5
-orjson==3.11.4
+orjson==3.11.6
 ormsgpack==1.12.0
 packaging==25.0
 pandas==2.3.3
